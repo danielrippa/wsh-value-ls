@@ -6,6 +6,8 @@
 
     { argerror, argtype } = create-error-context 'value.Array'
 
+    array-size = (array) -> argtype '<Array>' {array} ; array.length
+
     array-items-are-unique = (array) ->
 
       existing-items = {}
@@ -24,7 +26,7 @@
 
     map-array-items = (array, mapping-function) -> map (argtype '<Array>' {array}), (argtype '<Function>' {mapping-function})
 
-    keep-array-items = (array, predicate) -> filter (argtype '<String>' {array}), (argtype '<Function>' {predicate})
+    keep-array-items = (array, predicate) -> filter (argtype '<Array>' {array}), (argtype '<Function>' {predicate})
 
     drop-array-items = (array, predicate) -> keep-array-items array, -> not predicate ...
 
@@ -46,7 +48,7 @@
 
     append-items = (head, ...tails) -> for item in tails => head.push.apply head, item
 
-    repeat-item = (times, item-fn) -> argtype '<Function>' {item-generator-function} ; [ (item-generator-function!) for i til (argtype '<Number>' {times}) ]
+    repeat-array-item = (times, item-fn) -> argtype '<Function>' {item-generator-function} ; [ (item-generator-function!) for i til (argtype '<Number>' {times}) ]
 
     clone-array = (array) -> [ (item) for item in (argtype '<Array>' {array}) ]
 
@@ -63,8 +65,46 @@
         |> (.concat elements)
         |> (.concat array.slice index)
 
+    split-array-by-item = (array, separator-item) ->
+
+      segments = [] ; current-segment = []
+
+      for item in array
+
+        if item is separator-item
+          segments.push current-segment ; current-segment = []
+        else
+          current-segment.push item
+
+      segments
+
+        ..push current-segment
+
+    array-items-ordered-by = (array, fn) ->
+
+      array.concat!sort (x, y) ->
+
+        fx = fn x, y ; fy = fn y, x
+
+        switch
+
+          | fx > fy => 1
+          | fx < fy => -1
+
+          else 0
+
     {
+      array-size,
       array-items-are-unique,
       first-array-item, last-array-item,
-      fold-array-items
+      map-array-items,
+      keep-array-items, drop-array-items, drop-first-array-items, drop-last-array-items,
+      each-array-item,
+      find-array-item,
+      append-items, insert-array-items,
+      repeat-array-item,
+      clone-array,
+      fold-array-items,
+      split-array-by-item,
+      array-items-ordered-by
     }

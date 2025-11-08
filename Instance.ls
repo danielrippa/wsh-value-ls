@@ -50,8 +50,8 @@
 
           | (.member isnt void) => instance[ camel-case name ] = member-descriptor.member
 
-          | (.method isnt void) => validate-method-descriptor member-descriptor ; instance[ camel-case name ] = apply member-descriptor, 'method', name, instance
-          | (.state  isnt void) => validate-state-descriptor  member-descriptor ; [ states, transitions ] = member-desctiptor.state ; instance `compose-with` [ state-machine ]
+          | (.method isnt void) => validate-method-descriptor member-descriptor ; instance[ name ] = apply member-descriptor, 'method', name, instance
+          | (.state  isnt void) => validate-state-descriptor  member-descriptor ; [ states, transitions ] = member-descriptor.state ; state-machine = create-state states, transitions, name ;  instance `compose-with` [ state-machine ]
 
           | (.notifier isnt void) =>
 
@@ -61,7 +61,7 @@
 
             instance `compose-with` [ notifier.notifications ]
 
-            instance[ camel-case name ] = {} `compose-with` [ notifier, <[ notify subscribe ]> ]
+            instance[ name ] = {} `compose-with` [ notifier, <[ notify subscribe ]> ]
 
           | (.getter isnt void) or (.setter isnt void) =>
 
@@ -72,7 +72,7 @@
               if member-descriptor.getter isnt void
 
                 getter = apply member-descriptor, 'getter', name, instance
-                instance[ camel-case "get-#name" ] = -> getter instance
+                instance[ camel-case "get-#name" ] = -> getter.call instance
 
               if member-descriptor.setter isnt void
 

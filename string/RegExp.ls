@@ -6,7 +6,7 @@
 
     { argtype } = create-error-context 'value.string.RegExp'
 
-    create-regexp = (expression, regexp-flags) -> regexp (argtype '<String>' {expression}), (argtype '<String>' {regexp-flags})
+    create-regexp = (expression, flags) -> regexp (argtype '<String>' {expression}), (argtype '<String|Void>' {flags})
 
     {
       regexp-flags, create-regexp

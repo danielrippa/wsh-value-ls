@@ -28,6 +28,10 @@
 
     #
 
+    is-empty-string = (string) -> (trim-whitespace string) is ''
+
+    #
+
     whitespace-as-separator = (string, separator = '_') -> string `string-replace-segment` [ whitespace, yes ]
 
     string-as-words = (string) ->
@@ -36,6 +40,6 @@
       throw contextualized error unless error is void ; words
 
     {
-      trim-space, trim-whitespace,
+      trim-space, trim-whitespace, is-empty-string,
       string-as-words
     }
